@@ -5,7 +5,7 @@ export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   if (!hasKey()) {
-    return NextResponse.json({ error: "AI ulanmagan: ANTHROPIC_API_KEY sozlanmagan." }, { status: 503 });
+    return NextResponse.json({ error: "AI hozircha o'chirilgan." }, { status: 503 });
   }
   const { text } = (await req.json().catch(() => ({}))) as { text?: string };
   if (!text || typeof text !== "string") {

@@ -2,8 +2,12 @@ import Anthropic from "@anthropic-ai/sdk";
 
 export const MODEL = process.env.CLAUDE_MODEL || "claude-sonnet-5-5";
 
+/**
+ * AI faqat AI_ENABLED=1 bo'lsa ishlaydi. Kalit Vercel'da qolib ketgan bo'lsa ham,
+ * shu o'zgaruvchisiz sayt Claude'ga hech qanday so'rov yubormaydi (pul ketmaydi).
+ */
 export function hasKey() {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  return process.env.AI_ENABLED === "1" && Boolean(process.env.ANTHROPIC_API_KEY);
 }
 
 /** Claude'dan faqat JSON javob so'raydi. Kalit bo'lmasa null qaytaradi. */

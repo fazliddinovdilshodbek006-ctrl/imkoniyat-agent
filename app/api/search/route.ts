@@ -23,7 +23,7 @@ Qoidalar:
 
 export async function POST(req: Request) {
   if (!hasKey()) {
-    return NextResponse.json({ error: "Internetdan qidirish uchun AI kaliti sozlanmagan." }, { status: 503 });
+    return NextResponse.json({ error: "Internetdan qidirish hozircha o'chirilgan." }, { status: 503 });
   }
   const body = await req.json().catch(() => ({}));
   const p = cleanProfile((body as { profile?: unknown }).profile);

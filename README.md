@@ -17,12 +17,12 @@ cp .env.example .env.local   # ANTHROPIC_API_KEY ni yozing
 npm run dev
 ```
 
-Kalitsiz ham ishlaydi — faqat qoidalar filtri natijasi chiqadi.
+Kalitsiz yoki `AI_ENABLED=1` siz ham ishlaydi — faqat qoidalar filtri natijasi chiqadi.
 
 ## Vercel'ga chiqarish
 
 1. https://vercel.com/new — shu repo'ni import qiling
-2. Environment Variables: `ANTHROPIC_API_KEY` (va ixtiyoriy `CLAUDE_MODEL`)
+2. Environment Variables: `ANTHROPIC_API_KEY`, `AI_ENABLED=1` (va ixtiyoriy `CLAUDE_MODEL`). `AI_ENABLED` bo'lmasa, AI o'chiq turadi va pul ketmaydi.
 3. Deploy
 
 ## Baza
